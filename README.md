@@ -1,5 +1,7 @@
 # skill-toolbox
 
+中文 | [English](#english)
+
 给 agent 用的「手术包」式 skill 取用手册。它不抄全量 skill 目录，只写三样东西：开工时的取用口令、按常见活儿预配的手术包、长得像的 skill 默认走谁。
 
 ## 为什么不是全量目录
@@ -21,5 +23,29 @@ agent 的上下文里本来就有一张 skill 一览表（名字 + 一句话）�
 手术包是私人习惯，不是标准答案。拿它当模板，把包换成你常做的活儿、把裁决换成你会选错的地方。包里的名字必须与你环境里的 skill 列表完全一致。
 
 ## 许可
+
+MIT
+
+---
+
+## English
+
+**skill-toolbox** is a "surgical tray" style skill picker for agents. It does not duplicate the full skill catalog; it only holds three things: a short pick-up routine, pre-assembled trays for common jobs, and tie-breakers for confusable skills.
+
+### How to use
+
+Copy this folder into your agent's skills directory (in DSH: add its parent directory to `skill-filesystem.customSkillDirs` in the profile's `cordis.patch.yml`). On a new task, the agent loads `skill-toolbox` first, then loads only the actual skills needed for the current step.
+
+### What's inside
+
+- Pick-up routine: scan the trays → take the entry skill first → take the next one when the current step is done → fall back to the full skill list if no tray matches → never load the same skill twice in one session.
+- Five pre-assembled trays (built around the author's own routine): four-card short videos, After Effects motion, Light research pipeline, content writing/editing, and PPT/prototypes/pages.
+- A tie-breaker table: e.g. vertical four-card videos → `ai-sika-video`, long narrated videos → `openmontage`; PPT → `ppt-master`, pages/prototypes → `huashu-design`.
+
+### Make it yours
+
+The trays are personal habits, not a standard. Treat this as a template: swap in the jobs you do often and the places you usually pick wrong. Every skill name in a tray must exactly match a skill installed in your environment. The skill names referenced here (`content-psych`, `ai-sika-video`, `laohu-ae`, `light-*`, …) are the author's local skills and are not bundled in this repo.
+
+### License
 
 MIT
